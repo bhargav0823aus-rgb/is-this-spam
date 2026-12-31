@@ -94,6 +94,12 @@ A test checks that this code gives exactly the same probabilities as scikit-lear
 - **Friends who talk about money.** A chat comparing prices was blocked, because it had three dollar signs.
 - **It is far too sure of itself.** It was more than 99.9% certain about 837 messages, and 4 of those were wrong. If it knew its own limits, there would be fewer than one. This comes from the "naive" assumption: the same evidence is counted more than once.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 16 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash
