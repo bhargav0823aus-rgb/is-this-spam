@@ -1,4 +1,4 @@
-# Code map: Is This Spam?
+# Code map: Spam Detection Using Naive Bayes
 
 Every file, class, method and function in this project: what it does, and why it is there.
 

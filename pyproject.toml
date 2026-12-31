@@ -1,5 +1,5 @@
 [project]
-name = "is-this-spam"
+name = "spam-detection-using-naive-bayes"
 version = "0.1.0"
 description = "A spam filter built with Naive Bayes, written from scratch"
 requires-python = ">=3.10"

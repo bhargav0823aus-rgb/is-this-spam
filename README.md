@@ -1,4 +1,4 @@
-# Is This Spam?
+# Spam Detection Using Naive Bayes
 
 You can usually spot a spam message from a few words: *claim*, *prize*, a long phone number. **Naive Bayes** does the same thing with counting. Every word pushes the answer a little towards "spam" or towards "normal", and the pushes are added up.
 
