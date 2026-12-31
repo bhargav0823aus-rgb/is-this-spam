@@ -12,7 +12,7 @@ Every file, class, method and function in this project: what it does, and why it
 | [text.py](../src/spamfilter/text.py) | Turns a raw message into a list of clues the filter can count. | nothing else here |
 | [model.py](../src/spamfilter/model.py) | The Naive Bayes filter itself. | nothing else here |
 | [evaluate.py](../src/spamfilter/evaluate.py) | Splits the messages, picks the settings, and measures the filter. | [model.py](#modelpy), [text.py](#textpy) |
-| [plots.py](../src/spamfilter/plots.py) | Draws the two charts. | [evaluate.py](#evaluatepy), [model.py](#modelpy), [text.py](#textpy) |
+| [plots.py](../src/spamfilter/plots.py) | Draws the pictures. | [evaluate.py](#evaluatepy), [model.py](#modelpy), [text.py](#textpy) |
 | [download.py](../download.py) | Fetches the public data. | nothing else here |
 
 ## text.py
@@ -35,9 +35,9 @@ After `fit`, the model consists of two tables of counts, their sizes, and one st
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`class NaiveBayes`](../src/spamfilter/model.py#L6) | Learns how often each word appears in spam and in normal messages | It is the whole model: a few tables of counts | `main` in evaluate.py, `main` in plots.py |
+| [`class NaiveBayes`](../src/spamfilter/model.py#L6) | Learns how often each word appears in spam and in normal messages | It is the whole model: a few tables of counts | `bags` in plots.py, `main` in evaluate.py, `main` in plots.py |
 | [`.__init__()`](../src/spamfilter/model.py#L7) | Stores how many pretend sightings to add to every word<br>*Takes* `extra=1.0` | Without them, one unseen word would make a message impossible | runs when you create one |
-| [`.fit()`](../src/spamfilter/model.py#L10) | Counts the words in both kinds of message and how common spam is<br>*Takes* `messages`, `labels` | This is all the learning there is, and it takes a fraction of a second | `main` in evaluate.py, `main` in plots.py |
+| [`.fit()`](../src/spamfilter/model.py#L10) | Counts the words in both kinds of message and how common spam is<br>*Takes* `messages`, `labels` | This is all the learning there is, and it takes a fraction of a second | `main` in evaluate.py, `bags` in plots.py, `main` in plots.py |
 | [`.push()`](../src/spamfilter/model.py#L21) | Works out how far one word moves the answer towards spam or normal<br>*Takes* `word` | It is the heart of the method: the log of how much likelier the word is in spam | `.score()`, `.explain()`, `main` in evaluate.py, `main` in plots.py |
 | [`.score()`](../src/spamfilter/model.py#L31) | Adds the starting point and every word's push<br>*Takes* `words` | Adding logs gives the same answer as multiplying chances, without running out of digits | `.probability()`, `_f1` in evaluate.py, `main` in evaluate.py, `main` in plots.py |
 | [`.probability()`](../src/spamfilter/model.py#L35) | Squashes the score into a chance between 0 and 1<br>*Takes* `words` | People find 97% easier to read than a score of 3.5 | `main` in evaluate.py |
@@ -54,7 +54,7 @@ At the end, it prints every mistake together with the strongest clues. Reading t
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
 | [`load()`](../src/spamfilter/evaluate.py#L18) | Reads the file and removes repeated messages | A copy in both training and test would make the test too easy | `main`, `main` in plots.py |
-| [`split()`](../src/spamfilter/evaluate.py#L30) | Shuffles the messages and cuts them into training, validation and test parts<br>*Takes* `rows`, `seed=0` | Settings are chosen on one part and scored on another | `main`, `main` in plots.py |
+| [`split()`](../src/spamfilter/evaluate.py#L30) | Shuffles the messages and cuts them into training, validation and test parts<br>*Takes* `rows`, `seed=0` | Settings are chosen on one part and scored on another | `bags` in plots.py, `main`, `main` in plots.py |
 | [`measure()`](../src/spamfilter/evaluate.py#L37) | Counts what was caught, missed and wrongly blocked, and works out precision, recall and F1<br>*Takes* `truth`, `guess` | Accuracy alone is misleading when 90% of messages are normal | `_f1`, `f1_interval`, `main` |
 | [`f1_interval()`](../src/spamfilter/evaluate.py#L45) | Re-draws the test messages 1,000 times to see how much the F1 could vary<br>*Takes* `truth`, `guess`, `rounds=1000`, `seed=0` | Shows whether a small gap between two methods means anything | `main` |
 | [`main()`](../src/spamfilter/evaluate.py#L55) | Runs the whole experiment and saves the results | Produces every number in the README | you, from the command line |
@@ -62,13 +62,14 @@ At the end, it prints every mistake together with the strongest clues. Reading t
 
 ## plots.py
 
-Draws the two charts.
+Draws the pictures.
 
 It trains the filter once more, because the pictures need the pushes and totals of single messages, and these are not in the results file.
 
 | Name | What it does | Why it is there | Used by |
 |---|---|---|---|
-| [`main()`](../src/spamfilter/plots.py#L19) | Draws why two messages were judged as they were, compares the methods, and shows how the totals are spread out | Produces the pictures in the README | you, from the command line |
+| [`bags()`](../src/spamfilter/plots.py#L20) | Draws the worked example as two bags of words<br>*Takes* `path` | Shows where the numbers in the example come from | `main` |
+| [`main()`](../src/spamfilter/plots.py#L42) | Draws why two messages were judged as they were, compares the methods, and shows how the totals are spread out | Produces the pictures in the README | you, from the command line |
 
 ## download.py
 

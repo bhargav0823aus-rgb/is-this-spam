@@ -41,6 +41,12 @@ Learn from five tiny messages:
 
 Is **cash now** spam?
 
+The program does not remember the messages. It pours all their words into two bags and counts:
+
+![Two bags of words](images/two-bags.png)
+
+With these counts, the answer takes four steps:
+
 1. **Start with how common spam is.** Two spam against three normal: `log(2 / 3) = -0.41`. A small push towards normal.
 2. ***cash*** is 2 of the 6 spam words and 0 of the 11 normal words. We pretend that every one of the 11 different words was seen once more, so that nothing is impossible: `log((3 / 17) / (1 / 22)) = +1.36`
 3. ***now*** appears once on each side, but there is less spam text, so it is still a small clue: `+0.26`
@@ -158,7 +164,7 @@ There is no best answer in general. It depends on what is worse: reading some sp
 
 ![Every file and function](docs/code-map.png)
 
-**[Read the full guide](docs/CODE_MAP.md)** to see why each of these 16 functions, classes and methods is there, and what uses it. Every name in the guide links to its code.
+**[Read the full guide](docs/CODE_MAP.md)** to see why each of these 17 functions, classes and methods is there, and what uses it. Every name in the guide links to its code.
 
 ## Run it
 

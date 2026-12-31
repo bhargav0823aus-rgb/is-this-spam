@@ -13,10 +13,34 @@ from .text import clues  # noqa: E402
 
 BLUE, ORANGE, GREEN, GREY = "#2563a8", "#c2571a", "#2e7d4f", "#8a8a8a"
 plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "font.size": 10, "figure.dpi": 150})
+TINY = [("win cash now", True), ("cash prize win", True), ("lunch at noon", False), ("see you at lunch", False), ("are you home now", False)]
 EXAMPLES = ["Claim your £500 prize! Call 09061 701461", "Sorry, I missed your call. Are you home now?"]
 
 
+def bags(path):
+    """The worked example of the README: five tiny messages, poured into two bags of words."""
+    marks, fig = {"cash": ORANGE, "now": GREEN}, plt.figure(figsize=(10.4, 3.5))
+    model = NaiveBayes(1).fit([t.split() for t, _ in TINY], [spam for _, spam in TINY])
+    for spam, left, title in ((True, 0.02, "All words from spam"), (False, 0.52, "All words from normal messages")):
+        ax = fig.add_axes((left, 0.02, 0.46, 0.96))
+        ax.set(xlim=(0, 10), ylim=(0, 7.4))
+        ax.axis("off")
+        ax.add_patch(plt.Rectangle((0.05, 2.5), 9.9, 4.1, facecolor="#fdf3ee" if spam else "#eef4fb", edgecolor=ORANGE if spam else BLUE, lw=1.5))
+        ax.text(5, 7.0, title, ha="center", va="center", fontsize=12, fontweight="bold", color=ORANGE if spam else BLUE)
+        words = [w for t, s in TINY if s == spam for w in t.split()]
+        for i, w in enumerate(words):
+            x, y = 1.35 + 2.43 * (i % 4), 5.75 - 1.25 * (i // 4)
+            ax.text(x, y, w, ha="center", va="center", fontsize=12, color="white" if w in marks else "#333333",
+                    bbox={"boxstyle": "round,pad=0.35", "facecolor": marks.get(w, "white"), "edgecolor": marks.get(w, "#cccccc")})
+        for row, w in enumerate(marks):
+            seen, size = words.count(w), len(words)
+            ax.text(0.2, 1.75 - 1.05 * row, w, fontsize=12, fontweight="bold", color=marks[w], va="center")
+            ax.text(1.7, 1.75 - 1.05 * row, f"{seen} of {size}, with the pretend sightings {model.count[spam][w] + 1:.0f} of {model.size[spam]:.0f}", fontsize=11.5, va="center")
+    fig.savefig(path)
+
+
 def main():
+    bags("images/two-bags.png")
     m = json.loads(Path("results/metrics.json").read_text(encoding="utf-8"))
     train, _, test = split(load()[0])
     model = NaiveBayes(m["extra_count"]).fit([clues(t) for t, _ in train], [y for _, y in train])
