@@ -80,7 +80,7 @@ def main():
     report["messages_with_hidden_marks"] = {"spam": sum("&lt;" in t and y for t, y in rows), "normal": sum("&lt;" in t and not y for t, y in rows)}
 
     often = [w for w in model.vocab if model.count[True][w] + model.count[False][w] >= 15]
-    ranked = sorted(often, key=model.push)
+    ranked = sorted(often, key=lambda w: (model.push(w), w))  # the word settles ties, so every run gives the same list
     report["strongest_words"] = {"spam": [[w, round(model.push(w), 2)] for w in ranked[::-1][:12]],
                                  "normal": [[w, round(model.push(w), 2)] for w in ranked[:12]]}
     sure = [model.probability(x) for x in xs]
