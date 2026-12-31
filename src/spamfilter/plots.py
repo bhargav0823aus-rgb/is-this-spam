@@ -18,7 +18,7 @@ EXAMPLES = ["Claim your £500 prize! Call 09061 701461", "Sorry, I missed your c
 
 def main():
     m = json.loads(Path("results/metrics.json").read_text(encoding="utf-8"))
-    train = split(load()[0])[0]
+    train, _, test = split(load()[0])
     model = NaiveBayes(m["extra_count"]).fit([clues(t) for t, _ in train], [y for _, y in train])
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.6))
     for ax, text in zip(axes, EXAMPLES):
@@ -52,6 +52,17 @@ def main():
     ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.4, 1.2), fontsize=9)
     fig.tight_layout()
     fig.savefig("results/scores.png")
+
+    fig, ax = plt.subplots(figsize=(8.5, 3))
+    edges = range(-60, 52, 2)  # totals further out are counted at the edge
+    for spam, colour, name in ((False, BLUE, "normal"), (True, ORANGE, "spam")):
+        ax.hist([min(max(model.score(clues(t)), -60), 49) for t, y in test if y == spam], edges, color=colour, alpha=0.75, label=name)
+    ax.axvline(0, color="#222", lw=1.5)
+    ax.text(0.8, ax.get_ylim()[1] * 0.93, "the bar", fontsize=9.5)
+    ax.set(xlabel="Total of all pushes", ylabel="Messages", title="Totals of the 1,026 test messages")
+    ax.legend(frameon=False, loc="upper left")
+    fig.tight_layout()
+    fig.savefig("results/bar.png")
 
 
 if __name__ == "__main__":

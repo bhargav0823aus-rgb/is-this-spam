@@ -6,6 +6,27 @@ It is one of the oldest methods in the field, it learns in a fraction of a secon
 
 ![How it works](images/how-it-works.png)
 
+## Where this is used
+
+Email filters made this method famous. In 2002 the programmer Paul Graham described how well simple word counting worked against the spam in his own mailbox, and soon many mail programs had such a filter built in.
+
+The same method sorts support requests into departments, recognises the language of a text, and files news articles by topic. It is still a good first thing to try on any new text problem. It takes minutes to build, and it gives you a score that everything more complicated has to beat.
+
+**The rule behind it** goes back to Thomas Bayes in the 18th century, and it turns a question around. By counting, we can find out how often spam contains the word *prize*. But we want to know the opposite: if a message contains *prize*, how likely is it to be spam? Bayes' rule says that two things matter:
+
+- how much more often the word appears in spam than in normal messages, and
+- how common spam is in the first place.
+
+### The words used on this page
+
+| Term | Meaning |
+|---|---|
+| Clue | one thing that the filter counts: a word, or a tag such as `<money>` |
+| Push | how far one clue moves the answer. Above zero points to spam, below zero to a normal message |
+| Bar | the total that a message has to reach before it is blocked |
+| Validation set | messages kept aside for choosing the settings |
+| Test set | other messages kept aside, used once, for the final score |
+
 ## A worked example
 
 Learn from five tiny messages:
@@ -24,6 +45,8 @@ Is **cash now** spam?
 2. ***cash*** is 2 of the 6 spam words and 0 of the 11 normal words. We pretend that every one of the 11 different words was seen once more, so that nothing is impossible: `log((3 / 17) / (1 / 22)) = +1.36`
 3. ***now*** appears once on each side, but there is less spam text, so it is still a small clue: `+0.26`
 4. **Add them up:** `-0.41 + 1.36 + 0.26 = 1.21`. Above zero means spam. As a probability, 77%.
+
+**Why pretend that every word was seen once more?** *Cash* never appears in the three normal messages. Taken literally, its chance there would be zero. Then a single *cash* would settle the matter, whatever else the message says. The pretend sighting keeps every door open a little.
 
 ## See it decide
 
@@ -45,6 +68,18 @@ clues("WIN £500 now! Call 09061701461")
 ```
 
 Every spam message has a different phone number, so the number itself teaches nothing. *Having* one is the strongest clue of all.
+
+The tags are worth the effort. Here are the pushes that the filter learned for some of them, next to ordinary words:
+
+| Points to spam | Push | Points to a normal message | Push |
+|---|---|---|---|
+| `<long_number>` | +5.0 | but | −3.3 |
+| claim | +3.8 | my | −2.9 |
+| `<link>` | +3.6 | | |
+| prize | +3.5 | | |
+| `<money>` | +3.0 | | |
+
+*But* and *my* are a surprise at first. Friends write whole sentences about themselves, and advertising hardly ever does.
 
 ### 2. Measure each word's push
 
@@ -82,6 +117,31 @@ Tested on 1,026 text messages that were kept aside: 103 spam and 923 normal.
 
 A test checks that this code gives exactly the same probabilities as scikit-learn.
 
+### What these numbers mean
+
+The filter blocked 98 messages. 93 of them were spam and 5 were not.
+
+- **Precision** asks: when it blocks something, is it right? 93 of 98, which is 95%.
+- **Recall** asks: how much of the spam does it catch? 93 of 103, which is 90%.
+- **F1** balances the two and gives 0.925. It is only high if both are high.
+
+### Where to put the bar
+
+A message is blocked if its total is above zero. But zero is only a choice. This is how the totals of the test messages are spread out:
+
+![Totals of normal messages and spam](results/bar.png)
+
+Most messages are far away from the middle, and the difficult ones are close to it. Moving the bar trades one kind of mistake for the other:
+
+| Bar | Spam caught (of 103) | Real messages blocked (of 923) |
+|---|---|---|
+| −2 | 96 | 22 |
+| **0** | **93** | **5** |
+| 4 | 88 | 1 |
+| 8 | 81 | 0 |
+
+There is no best answer in general. It depends on what is worse: reading some spam, or missing a message from your bank.
+
 ## Two traps in the data
 
 **Repeats.** The file has 5,574 messages, but 444 are repeats. If one copy is used for training and another for testing, the test is too easy. I removed them all.
@@ -109,6 +169,16 @@ python download.py              # less than 1 MB
 python -m spamfilter.evaluate
 python -m spamfilter.plots
 ```
+
+## Questions you might ask
+
+**What does "learning" mean here?** Only counting. The program goes through the 3,078 training messages once and writes down how often each clue appears on each side. There is nothing to repeat or adjust, and that is why it is so fast.
+
+**Does the order of the words matter?** No. *You won* and *won you* look the same to the filter. For spam this is fine, because the choice of words gives it away. For questions such as "is this review positive?" it is a real weakness.
+
+**How were the settings chosen?** I tried six values for the number of pretend sightings on the validation messages, and 3 worked best. The example above uses 1 because that is easier to follow.
+
+**What would come next?** Spam changes all the time, so a real filter has to keep learning from the messages that people mark. After that I would try pairs of words, because *call now* says more than *call* and *now* alone.
 
 ## Limits
 
