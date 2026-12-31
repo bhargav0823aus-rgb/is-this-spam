@@ -31,11 +31,11 @@ The Naive Bayes filter itself.
 |---|---|---|---|
 | [`class NaiveBayes`](../src/spamfilter/model.py#L6) | Learns how often each word appears in spam and in normal messages | It is the whole model: a few tables of counts | `main` in evaluate.py, `main` in plots.py |
 | [`.__init__()`](../src/spamfilter/model.py#L7) | Stores how many pretend sightings to add to every word | Without them, one unseen word would make a message impossible | runs when you create one |
-| [`.fit()`](../src/spamfilter/model.py#L10) | Counts the words in both kinds of message and how common spam is | This is all the learning there is, and it takes a fraction of a second | any code that has one |
-| [`.push()`](../src/spamfilter/model.py#L21) | Works out how far one word moves the answer towards spam or normal | It is the heart of the method: the log of how much likelier the word is in spam | `.score()`, `.explain()` |
-| [`.score()`](../src/spamfilter/model.py#L31) | Adds the starting point and every word's push | Adding logs gives the same answer as multiplying chances, without running out of digits | `.probability()` |
-| [`.probability()`](../src/spamfilter/model.py#L35) | Squashes the score into a chance between 0 and 1 | People find 97% easier to read than a score of 3.5 | any code that has one |
-| [`.explain()`](../src/spamfilter/model.py#L39) | Lists the words with their pushes, strongest first | Shows why a message was blocked | any code that has one |
+| [`.fit()`](../src/spamfilter/model.py#L10) | Counts the words in both kinds of message and how common spam is | This is all the learning there is, and it takes a fraction of a second | `main` in evaluate.py, `main` in plots.py |
+| [`.push()`](../src/spamfilter/model.py#L21) | Works out how far one word moves the answer towards spam or normal | It is the heart of the method: the log of how much likelier the word is in spam | `.score()`, `.explain()`, `main` in evaluate.py, `main` in plots.py |
+| [`.score()`](../src/spamfilter/model.py#L31) | Adds the starting point and every word's push | Adding logs gives the same answer as multiplying chances, without running out of digits | `.probability()`, `_f1` in evaluate.py, `main` in evaluate.py, `main` in plots.py |
+| [`.probability()`](../src/spamfilter/model.py#L35) | Squashes the score into a chance between 0 and 1 | People find 97% easier to read than a score of 3.5 | `main` in evaluate.py |
+| [`.explain()`](../src/spamfilter/model.py#L39) | Lists the words with their pushes, strongest first | Shows why a message was blocked | `main` in evaluate.py |
 
 ## evaluate.py
 
