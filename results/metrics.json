@@ -1,0 +1,186 @@
+{
+  "messages_in_file": 5574,
+  "unique_messages": 5130,
+  "train": 3078,
+  "validation": 1026,
+  "test": 1026,
+  "spam_in_test": 103,
+  "extra_count": 3.0,
+  "careful_score_needed": 5.69,
+  "test_results": {
+    "always say normal": {
+      "accuracy": 0.8996,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "caught": 0,
+      "missed": 103,
+      "wrongly_blocked": 0,
+      "passed": 923
+    },
+    "block if it has a long number": {
+      "accuracy": 0.9815,
+      "precision": 0.9884,
+      "recall": 0.8252,
+      "f1": 0.8995,
+      "caught": 85,
+      "missed": 18,
+      "wrongly_blocked": 1,
+      "passed": 922
+    },
+    "Naive Bayes": {
+      "accuracy": 0.9854,
+      "precision": 0.949,
+      "recall": 0.9029,
+      "f1": 0.9254,
+      "caught": 93,
+      "missed": 10,
+      "wrongly_blocked": 5,
+      "passed": 918,
+      "f1_95ci": [
+        0.8877,
+        0.9614
+      ]
+    },
+    "Naive Bayes, careful": {
+      "accuracy": 0.9825,
+      "precision": 0.9885,
+      "recall": 0.835,
+      "f1": 0.9053,
+      "caught": 86,
+      "missed": 17,
+      "wrongly_blocked": 1,
+      "passed": 922
+    }
+  },
+  "if_hidden_marks_were_used": {
+    "accuracy": 0.9864,
+    "precision": 0.9588,
+    "recall": 0.9029,
+    "f1": 0.93,
+    "caught": 93,
+    "missed": 10,
+    "wrongly_blocked": 4,
+    "passed": 919
+  },
+  "if_repeats_were_kept": {
+    "accuracy": 0.9794,
+    "precision": 0.9313,
+    "recall": 0.9255,
+    "f1": 0.9283,
+    "caught": 149,
+    "missed": 12,
+    "wrongly_blocked": 11,
+    "passed": 943
+  },
+  "messages_with_hidden_marks": {
+    "spam": 0,
+    "normal": 221
+  },
+  "strongest_words": {
+    "spam": [
+      [
+        "<long_number>",
+        5.04
+      ],
+      [
+        "claim",
+        3.75
+      ],
+      [
+        "<link>",
+        3.6
+      ],
+      [
+        "prize",
+        3.51
+      ],
+      [
+        "won",
+        3.2
+      ],
+      [
+        "p",
+        3.06
+      ],
+      [
+        "<money>",
+        2.97
+      ],
+      [
+        "ppm",
+        2.96
+      ],
+      [
+        "tone",
+        2.93
+      ],
+      [
+        "guaranteed",
+        2.89
+      ],
+      [
+        "cs",
+        2.89
+      ],
+      [
+        "nokia",
+        2.74
+      ]
+    ],
+    "normal": [
+      [
+        "but",
+        -3.26
+      ],
+      [
+        "my",
+        -2.94
+      ],
+      [
+        "he",
+        -2.93
+      ],
+      [
+        "i",
+        -2.88
+      ],
+      [
+        "how",
+        -2.8
+      ],
+      [
+        "ü",
+        -2.79
+      ],
+      [
+        "lor",
+        -2.74
+      ],
+      [
+        "its",
+        -2.71
+      ],
+      [
+        "i'll",
+        -2.65
+      ],
+      [
+        "i'm",
+        -2.64
+      ],
+      [
+        "home",
+        -2.52
+      ],
+      [
+        "oh",
+        -2.5
+      ]
+    ]
+  },
+  "very_sure": {
+    "answers_above_99.9_percent_sure": 837,
+    "of_those_wrong": 4
+  }
+}

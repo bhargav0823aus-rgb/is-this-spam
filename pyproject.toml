@@ -1,0 +1,20 @@
+[project]
+name = "is-this-spam"
+version = "0.1.0"
+description = "A spam filter built with Naive Bayes, written from scratch"
+requires-python = ">=3.10"
+dependencies = ["pandas", "pyarrow", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "scikit-learn"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
